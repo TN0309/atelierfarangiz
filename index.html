@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ATELIER FARANGIZ — Eksklyuziv Moda Butigi</title>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="boutique-banner">
+    🌿 KUZ / QISH 2026 KOLLEKSIYASI • <strong>ATELIER15</strong> promokodi bilan <strong>15% chegirma</strong> • Uyda kiyinib ko'rish xizmati bepul
+  </div>
+
+  <header class="navbar">
+    <div class="container nav-row">
+      <a href="#" class="brand-logo">ATELIER <span>FARANGIZ</span></a>
+
+      <nav class="menu-tabs">
+        <button class="tab-btn active" data-cat="all">Barcha liboslar</button>
+        <button class="tab-btn" data-cat="ayollar">Ayollar</button>
+        <button class="tab-btn" data-cat="erkaklar">Erkaklar</button>
+        <button class="tab-btn" data-cat="oyoq">Poyabzal</button>
+        <button class="tab-btn" data-cat="aksessuar">Aksessuar</button>
+      </nav>
+
+      <div class="nav-tools">
+        <button class="calc-open-btn" id="openCalcBtn">📐 O'lchamni aniqlash</button>
+        <button class="wish-nav-btn" id="openWishPanel">🤍 <span id="wishCounter">0</span></button>
+        <button class="bag-nav-btn" id="openBagPanel">👜 Garderob <span class="bag-pill" id="bagCounter">0</span></button>
+      </div>
+    </div>
+  </header>
+
+  <section class="editorial-hero">
+    <div class="container">
+      <div class="hero-frame">
+        <div class="hero-left">
+          <span class="atelier-tag">PREMIUM CAPSULE 2026</span>
+          <h1>Sizning uslubingiz — sizning <em>imzoingiz</em></h1>
+          <p>Tabiiy jun, ipak va organik paxtadan tikilgan eksklyuziv liboslar. Tayyor obrazlarni tanlang yoki o'zingizga mos o'lchamni 10 soniyada hisoblang.</p>
+          <div class="hero-cta">
+            <a href="#wardrobe" class="btn-emerald">Kolleksiyani ko'rish</a>
+            <a href="#lookbookSection" class="btn-gold">✨ Tayyor obrazlar (Lookbook)</a>
+          </div>
+        </div>
+
+        <div class="hero-right">
+          <div class="atelier-card">
+            <div class="ac-top">STYLIST PICK</div>
+            <div class="ac-icons">🧥 👗 👢</div>
+            <h3>"Toshkent Kuzi" Kapsulasi</h3>
+            <p>16 ta mualliflik modeli • XS dan XXL gacha barcha o'lchamlar</p>
+            <div class="ac-grid">
+              <div><strong>100%</strong><span>Tabiiy mato</span></div>
+              <div><strong>-15%</strong><span>ATELIER15</span></div>
+              <div><strong>Bepul</strong><span>Primerka</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="lookbook-sec" id="lookbookSection">
+    <div class="container">
+      <div class="sec-title-row">
+        <div>
+          <span class="sub-kicker">TOTAL LOOK</span>
+          <h2>Stilistlar jamlagan tayyor obrazlar</h2>
+        </div>
+        <p class="sec-note">To'liq obrazni bir tugma bilan garderobingizga qo'shing</p>
+      </div>
+      <div class="lookbook-grid" id="lookbookGrid"></div>
+    </div>
+  </section>
+
+  <main class="container" id="wardrobe">
+    <div class="controls-strip">
+      <div class="search-field">
+        <input type="text" id="clothSearch" placeholder="Libos nomini qidiring (masalan: palto, kostyum, ko'ylak)...">
+      </div>
+
+      <div class="select-group">
+        <select id="filterSize">
+          <option value="all">O'lcham: Barchasi</option>
+          <option value="XS">O'lcham: XS</option>
+          <option value="S">O'lcham: S</option>
+          <option value="M">O'lcham: M</option>
+          <option value="L">O'lcham: L</option>
+          <option value="XL">O'lcham: XL</option>
+        </select>
+
+        <select id="sortCloth">
+          <option value="default">Saralash: Tavsiya etilgan</option>
+          <option value="asc">Narx: Arzondan qimmatga</option>
+          <option value="desc">Narx: Qimmatdan arzonga</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="clothes-grid" id="clothesGrid"></div>
+  </main>
+
+  <div class="screen-dim" id="screenDim"></div>
+
+  <aside class="slide-drawer" id="bagDrawer">
+    <div class="drawer-top">
+      <h2>👜 Mening garderobim</h2>
+      <button class="close-x" onclick="closeDrawers()">✕</button>
+    </div>
+    <div class="drawer-scroll" id="bagItemsList"></div>
+    <div class="drawer-bottom">
+      <div class="code-box">
+        <input type="text" id="atelierCodeInput" placeholder="Promokod: ATELIER15">
+        <button id="applyCodeBtn">Qo'llash</button>
+      </div>
+      <div id="codeFeedback" class="code-feedback"></div>
+
+      <div class="totals-table">
+        <div class="t-row"><span>Liboslar qiymati:</span><span id="subAmount">0 so'm</span></div>
+        <div class="t-row disc" id="discRow" style="display:none;"><span>Chegirma (15%):</span><span id="discAmount">-0 so'm</span></div>
+        <div class="t-row final"><span>Jami to'lov:</span><strong id="grandAmount">0 so'm</strong></div>
+      </div>
+
+      <button class="emerald-full-btn" id="openOrderBtn" disabled>Buyurtmani rasmiylashtirish</button>
+    </div>
+  </aside>
+
+  <aside class="slide-drawer" id="wishDrawer">
+    <div class="drawer-top">
+      <h2>🤍 Tanlangan liboslar</h2>
+      <button class="close-x" onclick="closeDrawers()">✕</button>
+    </div>
+    <div class="drawer-scroll" id="wishItemsList"></div>
+  </aside>
+
+  <div class="popup-bg" id="calcModal">
+    <div class="popup-card">
+      <div class="popup-head">
+        <h3>📐 Aqlli O'lcham Kalkulyatori</h3>
+        <button class="close-x" onclick="closePopups()">✕</button>
+      </div>
+      <p class="popup-desc">Bo'yingiz va vazningizni kiriting — tizim sizga eng mos o'lchamni avtomatik hisoblab beradi:</p>
+      <div class="calc-inputs">
+        <div class="inp-grp">
+          <label>Bo'yingiz (sm)</label>
+          <input type="number" id="userHeight" placeholder="Masalan: 168" min="140" max="210">
+        </div>
+        <div class="inp-grp">
+          <label>Vazningiz (kg)</label>
+          <input type="number" id="userWeight" placeholder="Masalan: 58" min="38" max="150">
+        </div>
+      </div>
+      <button class="emerald-full-btn" onclick="calculateMySize()">O'lchamimni aniqlash</button>
+      <div class="calc-result" id="calcResult" style="display:none;"></div>
+    </div>
+  </div>
+
+  <div class="popup-bg" id="infoModal">
+    <div class="popup-card wide-card" id="infoModalBody"></div>
+  </div>
+
+  <div class="popup-bg" id="checkoutPopup">
+    <div class="popup-card">
+      <div class="popup-head">
+        <h3>📦 Buyurtmani rasmiylashtirish</h3>
+        <button class="close-x" onclick="closePopups()">✕</button>
+      </div>
+      <form id="atelierOrderForm">
+        <div class="inp-grp">
+          <label>Ism va familiyangiz *</label>
+          <input type="text" id="buyerName" required placeholder="Ismatullayeva Farangiz">
+        </div>
+        <div class="inp-grp">
+          <label>Telefon raqamingiz *</label>
+          <input type="tel" id="buyerPhone" required placeholder="+998 90 123 45 67">
+        </div>
+        <div class="inp-grp">
+          <label>Yetkazib berish xizmati</label>
+          <select id="shippingOption">
+            <option value="Kuryer + 15 daqiqa primerka">🚚 Kuryer + Uyda kiyinib ko'rish (Bepul)</option>
+            <option value="Atelier Showroom'dan olib ketish">🏛️ Atelier Showroom'dan olib ketish</option>
+          </select>
+        </div>
+        <div class="inp-grp">
+          <label>Manzilingiz *</label>
+          <textarea id="buyerAddress" rows="2" required placeholder="Shahar, tuman, ko'cha va uy..."></textarea>
+        </div>
+        <div class="pay-summary">
+          Yakuniy summa: <strong id="popupTotal">0 so'm</strong>
+        </div>
+        <button type="submit" class="emerald-full-btn">✅ Buyurtmani tasdiqlash</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="popup-bg" id="receiptPopup">
+    <div class="popup-card receipt-center" id="receiptBody"></div>
+  </div>
+
+  <div class="toast-bar" id="toastBar"></div>
+
+  <footer class="boutique-footer">
+    <div class="container foot-row">
+      <div>
+        <div class="brand-logo">ATELIER <span>FARANGIZ</span></div>
+        <p>Nafis did va zamonaviy moda uyi.</p>
+      </div>
+      <p class="foot-copy">© 2026 Atelier Farangiz. Barcha huquqlar himoyalangan.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
